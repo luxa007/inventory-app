@@ -1,11 +1,10 @@
 package com.Luxa.inventory.controller;
 
-import com.Luxa.inventory.model.User;
 import com.Luxa.inventory.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class RegisterController {
@@ -21,10 +20,10 @@ public class RegisterController {
         return "register";
     }
 
-    // This fixes the 405 error
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute User user) {
-        userService.saveUser(user);
+    public String registerUser(@RequestParam String username,
+                               @RequestParam String password) {
+        userService.registerViewer(username, password);
         return "redirect:/login";
     }
 }

@@ -1,5 +1,6 @@
 package com.Luxa.inventory.service;
 
+import com.Luxa.inventory.model.Role;
 import com.Luxa.inventory.model.User;
 import com.Luxa.inventory.repository.UserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -35,6 +36,14 @@ public class UserService implements UserDetailsService {
 
     public void saveUser(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
+        userRepository.save(user);
+    }
+
+    public void registerViewer(String username, String password) {
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRole(Role.VIEWER);
         userRepository.save(user);
     }
 }
