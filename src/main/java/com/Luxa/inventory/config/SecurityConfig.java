@@ -3,10 +3,13 @@ package com.Luxa.inventory.config;
 import com.Luxa.inventory.service.UserService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
+@EnableMethodSecurity
 public class SecurityConfig {
 
     private final UserService userService;
@@ -29,6 +32,13 @@ public class SecurityConfig {
                 // Admin-only write actions
                 .requestMatchers("/add-product", "/edit-product/**",
                         "/update-product/**", "/delete-product/**").hasRole("ADMIN")
+                .requestMatchers("/camera-scan", "/bulk-upload").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST,
+                        "/sales", "/api/v1/sales", "/api/v1/stock/receive",
+                        "/api/products", "/api/scan", "/api/bulk-scan",
+                        "/api/users").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/users/*").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/users/*").hasRole("ADMIN")
                 // Everything else (including /dashboard and /api/**) requires login
                 .anyRequest().authenticated()
             )
