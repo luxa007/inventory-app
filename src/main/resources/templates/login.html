@@ -36,7 +36,7 @@
                     <button type="submit" class="btn btn-success w-100 py-2 mb-3">
                         <i class="bi bi-box-arrow-in-right me-2"></i>Sign in
                     </button>
-                    <p class="text-center text-muted small mb-0">
+                    <p th:if="${registrationEnabled}" class="text-center text-muted small mb-0">
                         No account? <a href="/register">Register</a>
                     </p>
                 </form>

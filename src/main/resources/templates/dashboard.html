@@ -112,6 +112,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 document.addEventListener('DOMContentLoaded', function() {
     fetch('/api/dashboard-stats')
         .then(function(r){ return r.json(); })
@@ -129,9 +130,9 @@ document.addEventListener('DOMContentLoaded', function() {
             var cl = Object.keys(cd).slice(0,8);
             new Chart(document.getElementById('categoryChart'),{type:'bar',data:{labels:cl,datasets:[{data:cl.map(function(k){return cd[k];}),backgroundColor:'#3b82f6',borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true},x:{grid:{display:false}}}}});
             var li = data.lowStockItems || [];
-            document.getElementById('lowStockTable').innerHTML = li.length===0 ? '<tr><td class="text-center text-success p-3">All stock healthy!</td></tr>' : li.map(function(i){return '<tr><td><strong>'+i.name+'</strong><br><small class="text-muted">'+(i.category||'')+'</small></td><td class="text-end"><span class="badge bg-danger">'+i.quantity+' left</span></td></tr>';}).join('');
+            document.getElementById('lowStockTable').innerHTML = li.length===0 ? '<tr><td class="text-center text-success p-3">All stock healthy!</td></tr>' : li.map(function(i){return '<tr><td><strong>'+esc(i.name)+'</strong><br><small class="text-muted">'+esc(i.category)+'</small></td><td class="text-end"><span class="badge bg-danger">'+i.quantity+' left</span></td></tr>';}).join('');
             var ti = data.topItems || [];
-            document.getElementById('topStockTable').innerHTML = ti.length===0 ? '<tr><td class="text-center text-muted p-3">No products yet.</td></tr>' : ti.map(function(i){return '<tr><td><strong>'+i.name+'</strong><br><small class="text-muted">'+(i.category||'')+'</small></td><td class="text-end fw-bold">'+i.quantity+'</td></tr>';}).join('');
+            document.getElementById('topStockTable').innerHTML = ti.length===0 ? '<tr><td class="text-center text-muted p-3">No products yet.</td></tr>' : ti.map(function(i){return '<tr><td><strong>'+esc(i.name)+'</strong><br><small class="text-muted">'+esc(i.category)+'</small></td><td class="text-end fw-bold">'+i.quantity+'</td></tr>';}).join('');
         }).catch(function(e){console.error(e);});
 });
 </script>
@@ -139,6 +140,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </body>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
+function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 document.addEventListener('DOMContentLoaded', function() {
     fetch('/api/dashboard-stats')
         .then(function(r) { return r.json(); })
@@ -176,13 +178,13 @@ document.addEventListener('DOMContentLoaded', function() {
             var lowBody = document.getElementById('lowStockTable');
             lowBody.innerHTML = lowItems.length === 0
                 ? '<tr><td class="text-center text-success p-3">All stock healthy!</td></tr>'
-                : lowItems.map(function(i){ return '<tr><td><strong>' + i.name + '</strong><br><small class="text-muted">' + (i.category||'') + '</small></td><td class="text-end"><span class="badge bg-danger">' + i.quantity + ' left</span></td></tr>'; }).join('');
+                : lowItems.map(function(i){ return '<tr><td><strong>' + esc(i.name) + '</strong><br><small class="text-muted">' + esc(i.category) + '</small></td><td class="text-end"><span class="badge bg-danger">' + i.quantity + ' left</span></td></tr>'; }).join('');
 
             var topItems = data.topItems || [];
             var topBody = document.getElementById('topStockTable');
             topBody.innerHTML = topItems.length === 0
                 ? '<tr><td class="text-center text-muted p-3">No products yet.</td></tr>'
-                : topItems.map(function(i){ return '<tr><td><strong>' + i.name + '</strong><br><small class="text-muted">' + (i.category||'') + '</small></td><td class="text-end fw-bold">' + i.quantity + '</td></tr>'; }).join('');
+                : topItems.map(function(i){ return '<tr><td><strong>' + esc(i.name) + '</strong><br><small class="text-muted">' + esc(i.category) + '</small></td><td class="text-end fw-bold">' + i.quantity + '</td></tr>'; }).join('');
         })
         .catch(function(e) { console.error('Dashboard error:', e); });
 });
